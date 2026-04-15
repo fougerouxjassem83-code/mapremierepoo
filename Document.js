@@ -5,7 +5,7 @@
 
 class Document {
     constructor(titre, auteur, nombreDePages) {
-        this.titre = titre;     /*voici mes propriétés qui sont définies avec les valeur dans mon constructeur */
+        this.titre = titre;
         this.auteur = auteur;   
         this.nombreDePages = nombreDePages;
     }
@@ -27,35 +27,66 @@ class Document {
     }
 }
 
-// ICI j'ai créer une instance de 
-// la classe Document, c'est à dire un objet qui va 
-// posséder les propriétés et les méthodes de la classe Document
 let document1 = new Document("Bao va à Sada", "Abdallah-Moussa", 96);
 
-// ICI J'APPEL MES METHODES QUE J'AI DEFINI DANS MA CLASSE DOCUMENT
 document1.description();
 document1.getAuteur();
 document1.getTitre();
 
 /***************************************************************** */
-/*ICI JE VAIS CREER UNE EXTENSION DE MA CLASSE DOCUMENTS, C'EST A DIRE
- UNE SOUS CLASSE QUI VA HERITER DES PROPRIETES ET DES METHODES DE LA CLASSE DOCUMENTS
+/*ICI JE VAIS CREER UNE EXTENSION DE MA CLASSE DOCUMENTS
 /*JE VAIS APPELER CETTE SOUS CLASSE LIVRE
 /*POUR CREER UNE EXTENSION DE MA CLASSE DOCUMENTS, JE VAIS UTILISER LE MOT CLE "EXTENDS"
 /**************************************************************** */
 
-
 class Livre extends Document {
     constructor(titre, auteur, nombreDePages, genre) {
-        super(titre, auteur, nombreDePages); /*le mot clé super permet d'appeler le constructeur de la classe parente (Document) pour initialiser les propriétés héritées*/
-        this.genre = genre; /*ici j'ajoute une nouvelle propriété qui est spécifique à la classe Livre*/
-    }                   
+        super(titre, auteur, nombreDePages);
+        this.genre = genre;
+    }
+ 
+    convertirpdf() {
+        console.log("je convertis le livre en format PDF");
+    }
+
+    /***************************************************************** */
+    /*ICI ON VAS VOIR LA METHODES SETTER
+    /*LE MOT CLE SETTER PERMET DE DEFINIR 
+    UNE METHODE QUI VA PERMETTRE DE MODIFIER 
+    LA VALEUR D'UNE PROPRIETE D'UN OBJET
+    /***************************************************************** */
+
+    setTitre(nouveauTitre) {
+        console.log("je modifie le titre du livre " + this.titre + " en " + nouveauTitre);
+        this.titre = nouveauTitre;
+    }
+            /*ici pour modifier l'auteur je dois mettre un  nouveau paramettre qui s'appelle */ 
+    setAuteur(nouveauAuteur) {
+        console.log("je modifie l'auteur du livre " + this.auteur + " en " + nouveauAuteur);
+        /*ici je vais modifier ma propriété auteur de mon objet livre1*/
+        this.auteur = nouveauAuteur;        
+    }  
 }
 
-// ICI J'AI CREE UNE INSTANCE DE LA CLASSE LIVRE, C'EST A DIRE UN OBJET QUI VA POSSEDER LES PROPRIETES ET LES METHODES DE LA CLASSE LIVRE ET DE LA CLASSE DOCUMENT
+/*ICI JE VAIS CREER UNE INSTANCE DE MA CLASSE LIVRE
+ ET JE VAIS APPELER LES METHODES DE CETTE CLASSE LIVRE ET 
+ AUSSI LES METHODES DE LA CLASSE DOCUMENTS QUI SONT HERITEES PAR LA CLASSE LIVRE */
 let livre1 = new Livre("Le Petit Prince", "Antoine de Saint-Exupéry", 96, "Conte");
-/*ICI J'APPEL MES METHODES QUE J'AI DEFINI DANS MA CLASSE DOCUMENT, CAR LA CLASSE LIVRE HERITE DE LA CLASSE DOCUMENT*/
+
 livre1.getAuteur();
 livre1.getTitre();
 livre1.description();
+livre1.convertirpdf();
+
+/*ICI J'APPELLE LA METHODE SETTER POUR MODIFIER LE TITRE DU LIVRE1 ET 
+ENSUITE J'APPELLE LA METHODE GETTER POUR AFFICHER LE NOUVEAU TITRE DU LIVRE1 */
+livre1.setTitre("Le Petit Prince - Edition Speciale");
+livre1.getTitre();
+
+/*ICI J'APPELLE LA METHODE SETTER POUR MODIFIER L'AUTEUR DU LIVRE1 ET 
+ENSUITE J'APPELLE LA METHODE GETTER POUR AFFICHER LE NOUVEL AUTEUR DU LIVRE1 */
+livre1.setAuteur("Antoine de Saint-Exupéry - Edition Speciale");
+
+/*ICI J'APPELLE LA METHODE SETTER POUR MODIFIER L'AUTEUR DU LIVRE1 ET*/
+livre1.getAuteur();
 
